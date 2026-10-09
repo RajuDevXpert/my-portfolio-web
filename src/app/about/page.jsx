@@ -1,0 +1,97 @@
+import SectionWrapper from "@/components/common/SectionWrapper";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { SectionLoader } from "@/components/common/Loader";
+import dynamic from "next/dynamic";
+
+const About = dynamic(() => import("@/components/sections/About").then(mod => mod.About), {
+  loading: () => <SectionLoader />,
+});
+
+export default function AboutPage() {
+  return (
+    <div className="flex flex-col min-h-screen">
+       <div className="bg-muted/30 py-20">
+        <SectionWrapper className="py-0 text-center">
+            <h1 className="text-4xl font-extrabold tracking-tight lg:text-5xl mb-6">
+                About <span className="text-primary">Me</span>
+            </h1>
+            <p className="max-w-2xl mx-auto text-xl text-muted-foreground">
+                Developer, Designer, and Problem Solver.
+            </p>
+        </SectionWrapper>
+      </div>
+
+      <About />
+
+      {/* Experience Timeline Section */}
+      <SectionWrapper className="bg-muted/30">
+        <h2 className="text-3xl font-bold mb-12 text-center">Work Experience</h2>
+        <div className="max-w-3xl mx-auto space-y-8">
+            {[
+                {
+                    role: "Senior Full Stack Developer",
+                    company: "Tech Solutions Inc.",
+                    period: "2023 - Present",
+                    description: "Leading a team of developers to build scalable enterprise applications using Next.js and AWS."
+                },
+                {
+                    role: "Frontend Developer",
+                    company: "Creative Agency",
+                    period: "2021 - 2023",
+                    description: "Developed interactive and responsive websites for high-profile clients using React and GSAP."
+                },
+                {
+                    role: "Freelance Developer",
+                    company: "Self-Employed",
+                    period: "2019 - 2021",
+                    description: "Delivered over 20+ custom web projects for small businesses and startups."
+                }
+            ].map((job, index) => (
+                <Card key={index} className="relative border-l-4 border-l-primary shadow-sm hover:shadow-md transition-shadow">
+                    <CardHeader>
+                        <div className="flex justify-between items-start flex-col sm:flex-row gap-2">
+                             <div>
+                                <CardTitle className="text-xl">{job.role}</CardTitle>
+                                <CardDescription className="text-lg font-medium text-foreground/80">{job.company}</CardDescription>
+                             </div>
+                             <Badge variant="secondary">{job.period}</Badge>
+                        </div>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-muted-foreground">{job.description}</p>
+                    </CardContent>
+                </Card>
+             ))}
+        </div>
+      </SectionWrapper>
+
+      {/* Education & Certs */}
+      <SectionWrapper>
+        <div className="grid md:grid-cols-2 gap-12">
+            <div>
+                 <h2 className="text-2xl font-bold mb-6">Education</h2>
+                 <div className="space-y-6">
+                    <div className="bg-muted/30 p-6 rounded-lg">
+                        <h3 className="font-bold text-lg">Bachelor of Computer Science</h3>
+                        <p className="text-primary font-medium">University of Technology</p>
+                        <p className="text-sm text-muted-foreground mt-2">2015 - 2019</p>
+                    </div>
+                 </div>
+            </div>
+            <div>
+                 <h2 className="text-2xl font-bold mb-6">Certifications</h2>
+                 <div className="flex flex-col gap-4">
+                    {['AWS Certified Cloud Practitioner', 'Google UX Design Professional', 'Meta Frontend Developer'].map((cert, i) => (
+                        <div key={i} className="flex items-center gap-3 bg-muted/30 p-4 rounded-lg">
+                            <div className="h-2 w-2 rounded-full bg-green-500" />
+                            <span className="font-medium">{cert}</span>
+                        </div>
+                    ))}
+                 </div>
+            </div>
+        </div>
+      </SectionWrapper>
+    </div>
+  );
+}
