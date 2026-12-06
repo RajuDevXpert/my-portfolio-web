@@ -1,9 +1,4 @@
-import dynamic from "next/dynamic";
-import { PageLoader } from "@/components/common/Loader";
-
-const TermsContent = dynamic(() => import("@/components/pages/TermsContent"), {
-  loading: () => <PageLoader />,
-});
+import TermsContent from "@/components/pages/TermsContent";
 
 export const metadata = {
   title: "Terms & Conditions | Legal Guidelines",

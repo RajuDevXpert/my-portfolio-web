@@ -1,36 +1,12 @@
-"use client";
-
-import dynamic from "next/dynamic";
-import { SectionLoader } from "@/components/common/Loader";
-import { Hero } from "@/components/sections/Hero"; // Hero is usually better to load quickly
+import { Hero } from "@/components/sections/Hero";
+import { About } from "@/components/sections/About";
+import { Experience } from "@/components/sections/Experience";
+import { Projects } from "@/components/sections/Projects";
+import { DashboardPreview } from "@/components/sections/DashboardPreview";
+import CTASection from "@/components/sections/CTASection";
+import { Contact } from "@/components/sections/Contact";
 import { portfolioData } from "@/data/common/portfolio";
-import { MessageSquare } from "lucide-react";
 
-// Lazy Loaded Sections
-const About = dynamic(() => import("@/components/sections/About").then(mod => mod.About), { 
-    loading: () => <SectionLoader />,
-    ssr: false 
-});
-const Experience = dynamic(() => import("@/components/sections/Experience").then(mod => mod.Experience), { 
-    loading: () => <SectionLoader />,
-    ssr: false 
-});
-const Projects = dynamic(() => import("@/components/sections/Projects").then(mod => mod.Projects), { 
-    loading: () => <SectionLoader />,
-    ssr: false 
-});
-const Contact = dynamic(() => import("@/components/sections/Contact").then(mod => mod.ContactUs || mod.Contact), { 
-    loading: () => <SectionLoader />,
-    ssr: false 
-});
-const DashboardPreview = dynamic(() => import("@/components/sections/DashboardPreview").then(mod => mod.DashboardPreview), { 
-    loading: () => <SectionLoader />,
-    ssr: false 
-});
-const CTASection = dynamic(() => import("@/components/sections/CTASection"), { 
-    loading: () => <SectionLoader />,
-    ssr: false 
-});
 export default function HomeContent() {
   const WhatsAppIcon = (props) => (
     <svg 
@@ -70,14 +46,14 @@ export default function HomeContent() {
             href={`https://wa.me/${portfolioData.contact.whatsapp}`} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="group relative bg-[#25D366] text-white px-6 py-4 sm:px-10 sm:py-5 rounded-full font-bold text-base sm:text-lg hover:scale-105 active:scale-95 transition-all shadow-xl shadow-[#25D366]/20 flex items-center justify-center gap-2 sm:gap-3 w-full sm:w-auto whitespace-nowrap h-16"
+            className="group relative bg-[#25D366] text-white px-5 py-3 sm:px-8 sm:py-4 md:px-10 md:py-5 rounded-full font-bold text-sm sm:text-base md:text-lg hover:scale-105 active:scale-95 transition-all shadow-xl shadow-[#25D366]/20 flex items-center justify-center gap-2 sm:gap-3 w-full sm:w-auto whitespace-nowrap h-12 sm:h-14 md:h-16"
           >
-              <WhatsAppIcon className="h-6 w-6 group-hover:rotate-12 transition-transform" />
+              <WhatsAppIcon className="h-5 w-5 sm:h-6 sm:w-6 group-hover:rotate-12 transition-transform" />
               Chat on WhatsApp
           </a>
           <a 
             href={`mailto:${portfolioData.contact.email}`}
-            className="bg-background/80 border-2 border-primary/20 text-foreground px-6 py-4 sm:px-10 sm:py-5 rounded-full font-bold text-base sm:text-lg hover:bg-primary/5 hover:border-primary/40 hover:scale-105 active:scale-95 transition-all flex items-center justify-center w-full sm:w-auto backdrop-blur-md whitespace-nowrap h-16"
+            className="bg-background/80 border-2 border-primary/20 text-foreground px-5 py-3 sm:px-8 sm:py-4 md:px-10 md:py-5 rounded-full font-bold text-sm sm:text-base md:text-lg hover:bg-primary/5 hover:border-primary/40 hover:scale-105 active:scale-95 transition-all flex items-center justify-center w-full sm:w-auto backdrop-blur-md whitespace-nowrap h-12 sm:h-14 md:h-16"
           >
               Hire Me via Email
           </a>

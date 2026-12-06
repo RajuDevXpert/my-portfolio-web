@@ -1,9 +1,4 @@
-import dynamic from "next/dynamic";
-import { PageLoader } from "@/components/common/Loader";
-
-const HomeContent = dynamic(() => import("@/components/pages/HomeContent"), {
-  loading: () => <PageLoader />,
-});
+import HomeContent from "@/components/pages/HomeContent";
 
 export const metadata = {
   title: "Raju Kumar Pal | Frontend Developer & UI Architect",

@@ -1,3 +1,5 @@
+import { getPortfolioSummary } from "@/lib/experience";
+
 export const portfolioData = {
   name: "Raju Kumar Pal",
   title: "Frontend / Web Developer",
@@ -18,8 +20,9 @@ export const portfolioData = {
     github: "https://github.com/rajukrpal",
     linkedin: "https://linkedin.com/in/raju-dev-xpert", 
   },
-  summary:
-    "Frontend / Web Developer with 1.5+ years of hands-on experience in building responsive and high-performance web applications. Strong expertise in React.js, Next.js, JavaScript, TypeScript, and Tailwind CSS, along with solid experience in API integration, UI optimization, and bug fixing. Proven ability to work on real production projects and deliver clean, scalable, and user-friendly interfaces.",
+  get summary() {
+    return getPortfolioSummary();
+  },
   skills: {
     frontend: ["HTML", "CSS", "JavaScript", "React.js", "Next.js"],
     styling: ["Tailwind CSS", "Shadcn UI"],
@@ -33,7 +36,7 @@ export const portfolioData = {
   },
   experience: [
     {
-      role: "Senior MERN Stack Developer",
+      role: "Frontend Developer (React.js & Next.js)",
       company: "Alphabet Infotech",
       url: "https://alphabetinfotech.com/",
       location: "Surat",

@@ -1,9 +1,4 @@
-import dynamic from "next/dynamic";
-import { PageLoader } from "@/components/common/Loader";
-
-const PrivacyContent = dynamic(() => import("@/components/pages/PrivacyContent"), {
-  loading: () => <PageLoader />,
-});
+import PrivacyContent from "@/components/pages/PrivacyContent";
 
 export const metadata = {
   title: "Privacy Policy | Your Data Security",

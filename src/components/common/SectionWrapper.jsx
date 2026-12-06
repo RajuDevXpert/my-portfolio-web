@@ -9,7 +9,7 @@ const SectionWrapper = ({
   return (
     <section
       className={cn(
-        "py-16 md:py-24 px-4 md:px-8 max-w-7xl mx-auto w-full",
+        "py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-8 max-w-7xl mx-auto w-full",
         className
       )}
       {...props}

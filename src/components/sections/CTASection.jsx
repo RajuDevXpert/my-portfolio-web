@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import SectionWrapper from "@/components/common/SectionWrapper";
 import { cn } from "@/lib/utils";
 
@@ -11,39 +8,40 @@ const CTASection = ({
   className 
 }) => {
   return (
-    <SectionWrapper className={cn("py-12 sm:py-24", className)}>
-      <motion.div 
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-        viewport={{ once: true }}
-        className="relative p-10 sm:p-20 rounded-[4rem] bg-card/40 backdrop-blur-3xl border-2 border-primary/10 text-center overflow-hidden shadow-2xl group"
-      >
-        {/* Reusable Background Elements */}
+    <SectionWrapper className={cn("py-10 sm:py-16 md:py-24", className)}>
+      <div className="relative p-6 sm:p-12 md:p-20 rounded-3xl sm:rounded-[3rem] md:rounded-[4rem] bg-card/95 border-2 border-primary/10 text-center overflow-hidden shadow-2xl group">
+        {/* Lightweight Static Background Elements (zero backdrop-blur-3xl / pulse repaint) */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           <div className="absolute inset-0 bg-primary/5 [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]" />
-          <div className="absolute top-0 left-0 w-full h-full opacity-10" 
-               style={{ backgroundImage: 'radial-gradient(var(--primary) 1.5px, transparent 1.5px)', backgroundSize: '40px 40px' }} />
-          <div className="absolute -top-1/4 -left-1/4 w-1/2 h-1/2 bg-primary/10 rounded-full blur-[100px] animate-pulse" />
-          <div className="absolute -bottom-1/4 -right-1/4 w-1/2 h-1/2 bg-primary/10 rounded-full blur-[100px] animate-pulse delay-700" />
+          <div
+            className="absolute top-0 left-0 w-full h-full opacity-10"
+            style={{ backgroundImage: 'radial-gradient(var(--primary) 1.5px, transparent 1.5px)', backgroundSize: '40px 40px' }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(circle at 15% 15%, color-mix(in oklab, var(--primary) 10%, transparent) 0%, transparent 45%), radial-gradient(circle at 85% 85%, color-mix(in oklab, var(--primary) 10%, transparent) 0%, transparent 45%)",
+            }}
+          />
         </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto space-y-8">
-            <h2 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tighter leading-none">
+        <div className="relative z-10 max-w-4xl mx-auto space-y-5 sm:space-y-8">
+            <h2 className="text-2xl sm:text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter leading-tight sm:leading-none">
               {title}
             </h2>
             
             {subtitle && (
-              <p className="text-foreground/60 max-w-2xl mx-auto text-lg sm:text-xl font-medium leading-relaxed">
+              <p className="text-foreground/60 max-w-2xl mx-auto text-sm sm:text-lg md:text-xl font-medium leading-relaxed">
                 {subtitle}
               </p>
             )}
             
-            <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center pt-4">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-5 justify-center items-center pt-2 sm:pt-4">
               {children}
             </div>
         </div>
-      </motion.div>
+      </div>
     </SectionWrapper>
   );
 };

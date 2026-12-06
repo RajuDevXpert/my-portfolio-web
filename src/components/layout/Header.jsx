@@ -3,8 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, MessageSquare } from "lucide-react";
-import { motion } from "framer-motion";
+import { Menu } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -22,6 +21,7 @@ const navItems = [
   { href: "/#about", label: "About" },
   { href: "/#experience", label: "Experience" },
   { href: "/#projects", label: "Projects" },
+  // { href: "/blog", label: "Blog" },
   { href: "/#contact", label: "Contact" },
 ];
 
@@ -41,9 +41,9 @@ export function Header() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
-      <div className="flex h-16 items-center justify-between px-4 md:px-8 max-w-7xl mx-auto">
-        <Link href="/" className="mr-6 flex items-center space-x-2">
-          <span className="font-black text-xl sm:text-2xl bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent tracking-tighter">
+      <div className="flex h-14 sm:h-16 items-center justify-between px-4 sm:px-6 md:px-8 max-w-7xl mx-auto">
+        <Link href="/" className="mr-4 sm:mr-6 flex items-center space-x-2">
+          <span className="font-black text-lg sm:text-xl md:text-2xl bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent tracking-tighter">
             {portfolioData.name.split(' ')[0]}<span className="text-foreground">.</span>
           </span>
         </Link>
@@ -73,17 +73,17 @@ export function Header() {
           ))}
         </nav>
  
-        <div className="hidden md:flex items-center space-x-4">
+        <div className="hidden md:flex items-center space-x-3 lg:space-x-4">
           <ModeToggle />
-          <Button asChild className="rounded-full px-6 shadow-lg shadow-primary/20 bg-[#25D366] hover:bg-[#1fb355] text-white border-none">
+          <Button asChild className="rounded-full px-5 lg:px-6 h-9 lg:h-10 text-xs lg:text-sm shadow-lg shadow-primary/20 bg-[#25D366] hover:bg-[#1fb355] text-white border-none">
             <Link href={`https://wa.me/${portfolioData.contact.whatsapp}`} target="_blank">
-               <WhatsAppIcon className="mr-2 h-4 w-4" /> Let&apos;s Chat
+               <WhatsAppIcon className="mr-1.5 lg:mr-2 h-4 w-4" /> Let&apos;s Chat
             </Link>
           </Button>
         </div>
  
         {/* Mobile Navigation */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-1.5 sm:gap-2 md:hidden">
           <ModeToggle />
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
@@ -91,34 +91,29 @@ export function Header() {
                 variant="ghost"
                 className="px-2 text-base hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0"
               >
-                <Menu className="h-6 w-6" />
+                <Menu className="h-5 w-5 sm:h-6 sm:w-6" />
                 <span className="sr-only">Toggle Menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[85%] sm:w-[380px] p-0 border-l border-primary/10 flex flex-col bg-background">
+            <SheetContent side="right" className="w-[82%] sm:w-[360px] p-0 border-l border-primary/10 flex flex-col bg-background">
               <SheetHeader className="sr-only">
                 <SheetTitle>Navigation Menu</SheetTitle>
               </SheetHeader>
               
               {/* Sidebar Header - Exactly matching navbar height */}
-              <div className="h-16 flex items-center justify-between px-6 border-b border-primary/5 bg-muted/5">
+              <div className="h-14 sm:h-16 flex items-center justify-between px-5 sm:px-6 border-b border-primary/5 bg-muted/5">
                 <Link href="/" className="flex items-center" onClick={() => setOpen(false)}>
-                  <span className="font-bold text-xl bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent tracking-tighter">
+                  <span className="font-bold text-lg sm:text-xl bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent tracking-tighter">
                       {portfolioData.name.split(' ')[0]}<span className="text-foreground">.</span>
                   </span>
                 </Link>
               </div>
  
               {/* Sidebar Menu Content */}
-              <div className="flex-1 overflow-y-auto px-6 pb-6 flex flex-col">
-                <div className="flex flex-col space-y-1 mb-8">
-                  {navItems.map((item, index) => (
-                    <motion.div
-                      key={item.href}
-                      initial={{ opacity: 0, x: 10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.05 }}
-                    >
+              <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-4 sm:py-6 flex flex-col">
+                <div className="flex flex-col space-y-1 mb-6 sm:mb-8">
+                  {navItems.map((item) => (
+                    <div key={item.href}>
                       <Link
                         href={item.href}
                         onClick={(e) => {
@@ -132,26 +127,26 @@ export function Header() {
                             }
                           }
                         }}
-                        className="group flex items-center justify-between py-2 border-b border-primary/5"
+                        className="group flex items-center justify-between py-2.5 sm:py-3 text-sm sm:text-base font-medium border-b border-primary/5"
                       >
                         <span className="tracking-tight transition-all group-hover:text-primary group-hover:translate-x-1">
                           {item.label}
                         </span>
                         <div className="h-1.5 w-1.5 rounded-full border border-primary/20 group-hover:bg-primary transition-all duration-300" />
                       </Link>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
  
-                <div className="mt-auto pt-6">
-                  <Button asChild className="w-full h-14 rounded-2xl text-base font-semibold shadow-lg shadow-[#25D366]/20 bg-[#25D366] hover:bg-[#1fb355] text-white border-none py-6">
+                <div className="mt-auto pt-4 sm:pt-6">
+                  <Button asChild className="w-full h-11 sm:h-14 rounded-xl sm:rounded-2xl text-sm sm:text-base font-semibold shadow-lg shadow-[#25D366]/20 bg-[#25D366] hover:bg-[#1fb355] text-white border-none">
                     <Link 
                       href={`https://wa.me/${portfolioData.contact.whatsapp}`} 
                       target="_blank" 
                       onClick={() => setOpen(false)}
-                      className="flex items-center gap-3"
+                      className="flex items-center gap-2.5 sm:gap-3"
                     >
-                      <WhatsAppIcon className="h-5 w-5" /> 
+                      <WhatsAppIcon className="h-4 w-4 sm:h-5 sm:w-5" /> 
                       Chat on WhatsApp
                     </Link>
                   </Button>

@@ -1,9 +1,5 @@
-import dynamic from "next/dynamic";
-import { PageLoader } from "@/components/common/Loader";
-
-const BlogContent = dynamic(() => import("@/components/pages/BlogContent"), {
-  loading: () => <PageLoader />,
-});
+import { notFound } from "next/navigation";
+// import BlogContent from "@/components/pages/BlogContent";
 
 export const metadata = {
   title: "Tech Blog | Web Development Insights & Tutorials",
@@ -12,5 +8,6 @@ export const metadata = {
 };
 
 export default function BlogPage() {
-  return <BlogContent />;
+  notFound();
+  // return <BlogContent />;
 }

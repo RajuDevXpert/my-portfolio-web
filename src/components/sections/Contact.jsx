@@ -149,45 +149,45 @@ export function Contact() {
   ];
 
   return (
-    <SectionWrapper id="contact" className="py-24">
-      <div className="grid lg:grid-cols-2 gap-12 items-start max-w-6xl mx-auto">
+    <SectionWrapper id="contact" className="py-12 sm:py-16 md:py-24">
+      <div className="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 items-start max-w-6xl mx-auto">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-6">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-4 sm:mb-6">
             Let&apos;s Build Something <span className="text-primary">Great</span>
           </h2>
-          <p className="text-lg text-muted-foreground mb-12 leading-relaxed">
+          <p className="text-sm sm:text-base md:text-lg text-muted-foreground mb-8 sm:mb-12 leading-relaxed">
             I&apos;m currently available for freelance work and full-time opportunities. 
             If you have a project in mind or just want to say hi, feel free to reach out!
           </p>
 
-          <div className="grid sm:grid-cols-2 gap-6">
+          <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
             {contactInfo.map((info, idx) => (
               <Link 
                 key={idx} 
                 href={info.href} 
                 target={info.href.startsWith('http') ? "_blank" : undefined}
-                className="group p-6 rounded-3xl bg-background border-2 border-primary/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:border-primary/30 transition-all hover:shadow-[0_8px_30px_rgb(0,0,0,0.1)]"
+                className="group p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-background border-2 border-primary/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:border-primary/30 transition-all hover:shadow-[0_8px_30px_rgb(0,0,0,0.1)]"
               >
-                <div className="w-14 h-14 rounded-2xl bg-primary/5 flex items-center justify-center mb-4 group-hover:bg-primary/10 transition-colors">
-                  <info.icon className={`h-7 w-7 ${info.color || 'text-primary'} group-hover:scale-110 transition-transform`} />
+                <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-primary/5 flex items-center justify-center mb-3 sm:mb-4 group-hover:bg-primary/10 transition-colors">
+                  <info.icon className={`h-5 w-5 sm:h-7 sm:w-7 ${info.color || 'text-primary'} group-hover:scale-110 transition-transform`} />
                 </div>
-                <h4 className="font-bold text-foreground mb-1 text-lg">{info.label}</h4>
-                <p className="text-sm text-muted-foreground break-all">{info.value}</p>
+                <h4 className="font-bold text-foreground mb-1 text-base sm:text-lg">{info.label}</h4>
+                <p className="text-xs sm:text-sm text-muted-foreground break-all">{info.value}</p>
               </Link>
             ))}
           </div>
         </div>
         
         <Card className="border-primary/5 shadow-2xl">
-          <CardHeader>
-            <CardTitle>Send a Message</CardTitle>
-            <CardDescription>
+          <CardHeader className="px-4 sm:px-6">
+            <CardTitle className="text-lg sm:text-xl">Send a Message</CardTitle>
+            <CardDescription className="text-xs sm:text-sm">
               I usually respond within a few hours.
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="px-4 sm:px-6">
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
                 <div className="grid gap-4 md:grid-cols-2">
                   <FormInputField
                     control={form.control}
@@ -217,7 +217,7 @@ export function Contact() {
                 />
                 <Button 
                   type="submit" 
-                  className="w-full h-12 text-lg rounded-full"
+                  className="w-full h-11 sm:h-12 text-sm sm:text-base md:text-lg rounded-full"
                   disabled={isSubmitting}
                 >
                   {isSubmitting ? "Sending..." : "Send Message"}

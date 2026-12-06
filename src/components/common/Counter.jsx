@@ -1,24 +1,33 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
-import { animate, useInView } from "framer-motion";
+import { useEffect, useState } from "react";
+import { useInView } from "react-intersection-observer";
 
-export function Counter({ from = 0, to, duration = 3, decimals = 0, suffix = "", prefix = "" }) {
-  const [count, setCount] = useState(from);
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-20px" });
+export function Counter({ from = 0, to, duration = 0.8, decimals = 0, suffix = "", prefix = "" }) {
+  const [count, setCount] = useState(to);
+  const { ref, inView } = useInView({
+    triggerOnce: true,
+    rootMargin: "100px 0px",
+  });
 
   useEffect(() => {
-    if (isInView) {
-      const controls = animate(from, to, {
-        duration: duration,
-        onUpdate(value) {
-          setCount(value);
-        },
-      });
-      return () => controls.stop();
-    }
-  }, [from, to, duration, isInView]);
+    if (!inView) return;
+    let rafId;
+    const durationMs = Math.max(200, duration * 1000);
+    const startTime = performance.now();
+
+    const step = (now) => {
+      const progress = Math.min((now - startTime) / durationMs, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(from + (to - from) * eased);
+      if (progress < 1) {
+        rafId = requestAnimationFrame(step);
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [from, to, duration, inView]);
 
   return (
     <span ref={ref}>

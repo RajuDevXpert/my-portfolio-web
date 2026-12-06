@@ -1,5 +1,6 @@
+import { notFound } from "next/navigation";
 import { blogs } from "@/data/blogs";
-import BlogPostContent from "@/components/pages/BlogPostContent";
+// import BlogPostContent from "@/components/pages/BlogPostContent";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -39,7 +40,9 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function BlogPost({ params }) {
+export default async function BlogPost(/* { params } */) {
+  notFound();
+  /*
   const { slug } = await params;
   const blog = blogs.find((b) => b.slug === slug);
 
@@ -67,4 +70,5 @@ export default async function BlogPost({ params }) {
       <BlogPostContent blog={blog} />
     </>
   );
+  */
 }

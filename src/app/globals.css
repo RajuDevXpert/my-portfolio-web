@@ -161,3 +161,59 @@
 .Toastify__toast-body {
   padding: 8px 12px;
 }
+
+/* GPU-composited gallery marquee */
+@keyframes gallery-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.gallery-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: gallery-marquee var(--marquee-duration, 45s) linear infinite;
+}
+
+.gallery-marquee-viewport:hover .gallery-marquee-track,
+.gallery-marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-marquee-track {
+    animation: none;
+  }
+}
+
+/* GPU-composited marquee for TeamGallery (zero JS main-thread scroll overhead) */
+@keyframes team-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-team-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: team-marquee 45s linear infinite;
+}
+
+.animate-team-marquee:hover,
+.animate-team-marquee.is-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-team-marquee {
+    animation: none;
+  }
+}

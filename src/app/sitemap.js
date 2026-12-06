@@ -1,10 +1,10 @@
-import { blogs } from "@/data/blogs";
+// import { blogs } from "@/data/blogs";
 
 export default function sitemap() {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://rajukumarpal.dev";
 
   // Base routes
-  const routes = ["", "/blog", "/projects", "/more-info", "/privacy-policy", "/terms"].map(
+  const routes = ["", "/projects", "/more-info" /*, "/blog", "/privacy-policy", "/terms" */].map(
     (route) => ({
       url: `${baseUrl}${route}`,
       lastModified: new Date(),
@@ -13,13 +13,13 @@ export default function sitemap() {
     })
   );
 
-  // Blog posts
-  const blogRoutes = blogs.map((blog) => ({
-    url: `${baseUrl}/blog/${blog.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
-    priority: 0.6,
-  }));
+  // Blog posts (commented out while /blog is disabled)
+  // const blogRoutes = blogs.map((blog) => ({
+  //   url: `${baseUrl}/blog/${blog.slug}`,
+  //   lastModified: new Date(),
+  //   changeFrequency: "weekly",
+  //   priority: 0.6,
+  // }));
 
-  return [...routes, ...blogRoutes];
+  return [...routes];
 }

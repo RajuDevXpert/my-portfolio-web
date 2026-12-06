@@ -23,30 +23,30 @@ export function Footer() {
 
   return (
     <footer className="border-t bg-muted/30">
-      <div className="mx-auto w-full max-w-7xl px-4 py-12 md:px-8 lg:py-16">
-        <div className="grid gap-12 md:gap-8 lg:grid-cols-2">
-          <div className="space-y-6">
-             <h3 className="text-3xl font-bold bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent tracking-tighter">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 pt-8 sm:pt-10 pb-4 md:px-8 lg:pt-12 lg:pb-4">
+        <div className="grid gap-8 sm:gap-12 md:gap-8 lg:grid-cols-2">
+          <div className="space-y-4 sm:space-y-6">
+             <h3 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent tracking-tighter">
                 {portfolioData.name.split(' ')[0]}<span className="text-foreground">.</span>
              </h3>
-            <p className="text-muted-foreground leading-relaxed max-w-md text-lg">
+            <p className="text-muted-foreground leading-relaxed max-w-md text-sm sm:text-base md:text-lg">
               {portfolioData.title} specialized in building high-performance web applications with React.js and Next.js.
             </p>
-            <div className="flex space-x-4">
+            <div className="flex space-x-3 sm:space-x-4">
               {socialLinks.map((social, idx) => (
-                <Button key={idx} variant="outline" size="icon" className="h-12 w-12 rounded-full hover:bg-primary hover:text-white transition-all shadow-sm" asChild>
+                <Button key={idx} variant="outline" size="icon" className="h-10 w-10 sm:h-11 sm:w-11 md:h-12 md:w-12 rounded-full hover:bg-primary hover:text-white transition-all shadow-sm" asChild>
                   <Link href={social.href} target="_blank" aria-label={social.label}>
-                    <social.icon className="h-5 w-5" />
+                    <social.icon className="h-4 w-4 sm:h-5 sm:w-5" />
                   </Link>
                 </Button>
               ))}
             </div>
           </div>
           
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
-            <div className="space-y-4">
-              <h4 className="text-sm font-bold tracking-widest uppercase text-foreground">Navigation</h4>
-              <ul className="space-y-3 text-muted-foreground font-medium">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+            <div className="space-y-3 sm:space-y-4">
+              <h4 className="text-xs sm:text-sm font-bold tracking-widest uppercase text-foreground">Navigation</h4>
+              <ul className="space-y-2 sm:space-y-3 text-sm sm:text-base text-muted-foreground font-medium">
                 <li><Link href="/#about" className="hover:text-primary transition-colors font-medium">About Me</Link></li>
                 <li><Link href="/#experience" className="hover:text-primary transition-colors font-medium">Experience</Link></li>
                 <li><Link href="/#projects" className="hover:text-primary transition-colors font-medium">Projects</Link></li>
@@ -54,32 +54,32 @@ export function Footer() {
               </ul>
             </div>
 
-            <div className="space-y-4">
-              <h4 className="text-sm font-bold tracking-widest uppercase text-foreground">Blog & Resources</h4>
-              <ul className="space-y-3 text-muted-foreground font-medium">
+            {/* <div className="space-y-3 sm:space-y-4">
+              <h4 className="text-xs sm:text-sm font-bold tracking-widest uppercase text-foreground">Blog & Resources</h4>
+              <ul className="space-y-2 sm:space-y-3 text-sm sm:text-base text-muted-foreground font-medium">
                 <li><Link href="/blog" className="hover:text-primary transition-colors font-bold text-primary/80">Latest Articles</Link></li>
                 <li><Link href="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
                 <li><Link href="/terms" className="hover:text-primary transition-colors">Terms & Conditions</Link></li>
               </ul>
-            </div>
+            </div> */}
 
-            <div className="space-y-4 col-span-2 md:col-span-1">
-              <h4 className="text-sm font-bold tracking-widest uppercase text-foreground">Contact</h4>
-              <ul className="space-y-3 text-muted-foreground font-medium">
+            <div className="space-y-3 sm:space-y-4">
+              <h4 className="text-xs sm:text-sm font-bold tracking-widest uppercase text-foreground">Contact</h4>
+              <ul className="space-y-2 sm:space-y-3 text-sm sm:text-base text-muted-foreground font-medium">
                 <li className="flex items-center gap-2">
-                  <Mail className="h-4 w-4" />
+                  <Mail className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
                   <a href={`mailto:${portfolioData.contact.email}`} className="hover:text-primary transition-colors truncate">
                     {portfolioData.contact.email}
                   </a>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Phone className="h-4 w-4" />
+                  <Phone className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
                   <a href={`tel:${portfolioData.contact.phone}`} className="hover:text-primary transition-colors">
                     {portfolioData.contact.phone}
                   </a>
                 </li>
                 <li className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4 shrink-0" />
+                  <MapPin className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
                   <a 
                     href={portfolioData.contact.googleMaps} 
                     target="_blank" 
@@ -94,11 +94,11 @@ export function Footer() {
           </div>
         </div>
         
-        <div className="mt-16 border-t pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm font-medium text-muted-foreground">
+        <div className="mt-6 sm:mt-8 border-t pt-3.5 sm:pt-4 flex flex-col md:flex-row justify-between items-center gap-2 sm:gap-4 text-xs sm:text-sm font-medium text-muted-foreground text-center md:text-left">
           <p>© {new Date().getFullYear()} {portfolioData.name}. All rights reserved.</p>
           <div className="flex gap-4 sm:gap-8 items-center">
-            <Link href="/privacy-policy" className="hover:text-primary">Privacy</Link>
-            <Link href="/terms" className="hover:text-primary">Terms</Link>
+            {/* <Link href="/privacy-policy" className="hover:text-primary">Privacy</Link>
+            <Link href="/terms" className="hover:text-primary">Terms</Link> */}
             <span className="text-primary/60 italic hidden sm:inline">Built with Next.js & Tailwind CSS</span>
           </div>
         </div>
