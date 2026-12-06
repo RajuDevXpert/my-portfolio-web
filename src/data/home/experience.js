@@ -15,7 +15,7 @@ export const experience = [
       { url: "/cubes-infotech/IMG_20251227_211513.jpg", caption: "Professional Growth" },
     ],
     description: [
-      "Hired as a Frontend Developer building scalable web applications, landing pages, and 17+ multi-role Admin Dashboards using React.js and Next.js.",
+      "Hired as a Frontend Developer building scalable web applications, landing pages, and 50+ multi-role Admin Dashboards using React.js and Next.js.",
       "Developed full-stack features and backend APIs with AI-assisted workflows (including PujaGuru Frontend & Backend).",
       "Implemented real-time chat features using Socket.IO and live Video Call capabilities with WebRTC / Agora / ZegoCloud SDKs.",
       "Integrated Stripe and Razorpay payment gateways for secure online transactions and checkout flows.",

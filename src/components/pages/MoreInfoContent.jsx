@@ -102,7 +102,7 @@ export default function MoreInfoContent() {
                   </div>
                   <div className="flex flex-col gap-1 border-l border-primary/10 pl-3 sm:pl-4">
                     <span className="text-primary font-black text-2xl sm:text-4xl md:text-5xl leading-none tracking-tighter">
-                      <Counter to={45} duration={1} suffix="+" />
+                      <Counter to={60} duration={1} suffix="+" />
                     </span>
                     <span className="text-[9px] sm:text-xs uppercase font-black tracking-wider sm:tracking-widest text-muted-foreground/60">Projects</span>
                   </div>

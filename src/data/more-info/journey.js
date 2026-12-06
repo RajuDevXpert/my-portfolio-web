@@ -10,7 +10,7 @@ export const journey = [
   {
     year: "2026 - Present",
     title: "Cubes Infotech — Frontend (React & Next.js), Integrations & Deployments",
-    description: "Working as a Frontend Developer building React.js & Next.js web platforms and 17+ Admin Dashboards alongside AI-assisted backend APIs (PujaGuru Frontend & Backend). Integrated Socket.IO real-time chat, Video Call SDKs (WebRTC/Agora/ZegoCloud), Stripe & Razorpay gateways, MSG91 WhatsApp/OTP, and server deployments via FileZilla & PuTTY.",
+    description: "Working as a Frontend Developer building React.js & Next.js web platforms and 50+ Admin Dashboards alongside AI-assisted backend APIs (PujaGuru Frontend & Backend). Integrated Socket.IO real-time chat, Video Call SDKs (WebRTC/Agora/ZegoCloud), Stripe & Razorpay gateways, MSG91 WhatsApp/OTP, and server deployments via FileZilla & PuTTY.",
     icon: Rocket,
     type: "work"
   },

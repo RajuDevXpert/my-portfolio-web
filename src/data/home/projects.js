@@ -106,7 +106,7 @@ export const projects = [
   },
   {
     title: "AstroHouz & Enterprise Admin Suites",
-    summary: "AstroHouz (User, Astrologer & Admin) with real-time chat/video plus 17+ custom production admin dashboards.",
+    summary: "AstroHouz (User, Astrologer & Admin) with real-time chat/video plus 50+ custom production admin dashboards.",
     points: [
       "AstroHouz User, Astrologer & Admin with Socket.IO chat & Video Call SDKs.",
       "Friendly Cab Admin, Pull-up-Admin, AZ Swiss (Company & Superadmin), Vobo, Giftabull.",

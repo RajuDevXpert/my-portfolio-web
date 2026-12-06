@@ -8,7 +8,7 @@ import { TrendingUp, Users, Zap, DollarSign } from "lucide-react";
 import { useInView } from "react-intersection-observer";
 
 const dashboardStats = [
-  { label: "Successful Projects", value: 45, suffix: "+", icon: Zap, color: "text-blue-500" },
+  { label: "Successful Projects", value: 60, suffix: "+", icon: Zap, color: "text-blue-500" },
   { label: "Tech Stack Items", value: 25, suffix: "+", icon: TrendingUp, color: "text-green-500" },
   { label: "UI Components", value: 300, suffix: "+", icon: Users, color: "text-yellow-500" },
   { label: "Happy Clients", value: 15, suffix: "+", icon: DollarSign, color: "text-emerald-500" },

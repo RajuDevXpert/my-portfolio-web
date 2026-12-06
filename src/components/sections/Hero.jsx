@@ -114,7 +114,7 @@ export function Hero() {
             9+ Live Websites
           </span>
           <span className="px-3 py-1 rounded-full bg-muted/80 border border-primary/15 text-[11px] sm:text-xs font-semibold text-foreground/85">
-            17+ Admin Dashboards
+            50+ Admin Dashboards
           </span>
           <span className="px-3 py-1 rounded-full bg-muted/80 border border-primary/15 text-[11px] sm:text-xs font-semibold text-foreground/85">
             3 Self-Built Products

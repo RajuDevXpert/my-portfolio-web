@@ -11,7 +11,7 @@ import { GraduationCap, Languages, Code2, ArrowRight, ShieldCheck, CheckCircle2 
 
 const leadershipHighlights = [
   "Frontend Team Lead experience — task planning, PR code reviews, client coordination & mentoring junior developers.",
-  "Built granular Role-Based Access Control (RBAC) across 17+ enterprise Admin ERP dashboards.",
+  "Built granular Role-Based Access Control (RBAC) across 50+ enterprise Admin ERP dashboards.",
   "Introduced Git security checks & GitHub Actions scans across 24 repositories to block malware and leaked secrets.",
   "Accelerated delivery & debugging with AI coding tools (Cursor AI, Claude, OpenAI Codex, GitHub Copilot, v0.dev).",
 ];
