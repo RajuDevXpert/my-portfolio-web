@@ -16,7 +16,7 @@ export const portfolioData = {
     offerLetter: "/offer-letter.png",
   },
   socials: {
-    portfolio: process.env.NEXT_PUBLIC_SITE_URL || "https://raju-kumar-pal.vercel.app",
+    portfolio: process.env.NEXT_PUBLIC_SITE_URL || "https://my-portfolio-web-lake-kappa.vercel.app",
     github: "https://github.com/rajukrpal",
     linkedin: "https://linkedin.com/in/raju-dev-xpert", 
   },

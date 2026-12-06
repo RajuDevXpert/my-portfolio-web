@@ -12,7 +12,7 @@ export default function Home() {
     "@type": "Person",
     "name": "Raju Kumar Pal",
     "jobTitle": "Frontend Developer",
-    "url": "https://rajukumarpal.dev",
+    "url": process.env.NEXT_PUBLIC_SITE_URL || "https://my-portfolio-web-lake-kappa.vercel.app",
     "sameAs": [
       "https://github.com/rajukrpal",
       "https://linkedin.com/in/rajukrpal"

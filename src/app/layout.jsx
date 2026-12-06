@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio-three-rosy-31.vercel.app"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://my-portfolio-web-lake-kappa.vercel.app"),
   title: {
     default: "Raju Kumar Pal | Frontend Developer (React.js & Next.js)",
     template: "%s | Raju Kumar Pal",

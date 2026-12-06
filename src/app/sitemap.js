@@ -1,7 +1,7 @@
 // import { blogs } from "@/data/blogs";
 
 export default function sitemap() {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://rajukumarpal.dev";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://my-portfolio-web-lake-kappa.vercel.app";
 
   // Base routes
   const routes = ["", "/projects", "/more-info" /*, "/blog", "/privacy-policy", "/terms" */].map(
